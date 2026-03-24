@@ -3,36 +3,35 @@ import itemModel from "../models/itemModel.js";
 
 const router = express.Router();
 
-// ✅ CREATE (NO IMAGE)
+// ✅ CREATE ITEM
 router.post("/", async (req, res) => {
   try {
-    console.log("BODY:", req.body);
-
-    const item = new itemModel({
-      name: req.body.name,
-      price: req.body.price,
-      menuId: req.body.menuId
-    });
-
+    const item = new itemModel(req.body);
     await item.save();
-
     res.json(item);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: err.message });
   }
 });
 
-// GET
+// ✅ GET ITEMS (🔥 THIS WAS MISSING)
 router.get("/", async (req, res) => {
-  const items = await itemModel.find();
-  res.json(items);
+  try {
+    const items = await itemModel.find();
+    res.json(items);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 });
 
-// DELETE
+// ✅ DELETE ITEM
 router.delete("/:id", async (req, res) => {
-  await itemModel.findByIdAndDelete(req.params.id);
-  res.json({ message: "Deleted" });
+  try {
+    await itemModel.findByIdAndDelete(req.params.id);
+    res.json({ message: "Deleted" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 });
 
 export default router;
